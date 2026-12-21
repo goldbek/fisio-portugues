@@ -1,0 +1,49 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fisio • Português</title>
+<link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./icon.png"><meta name="theme-color" content="#eff5f3"><meta name="apple-mobile-web-app-capable" content="yes"><style>
+*{box-sizing:border-box}body{margin:0 auto;padding:22px 14px;max-width:570px;font:16px/1.45 system-ui;color:#143538;background:#eff5f3}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-weight:750;color:#006c64}small{font-size:13px;color:#496763}h1{font-size:clamp(23px,5vw,29px);letter-spacing:-.8px;margin:16px 0}main{background:white;border-radius:22px;padding:16px;text-align:center;margin:14px 0;box-shadow:0 6px 30px #16453809}button{font:600 15px system-ui;cursor:pointer;background:#deeeea;color:#075d56;padding:12px 8px;min-height:46px;border:none;border-radius:13px;flex:1}button:hover{filter:brightness(.94)}button.on,.go{background:#006c64;color:white}progress{width:100%;accent-color:#008779;height:9px}figure{margin:8px auto;width:100%;max-width:420px;aspect-ratio:550/368;background:url(poses.png) no-repeat;background-size:204% auto}h2{font-size:24px;line-height:1.16;margin:12px 0 6px}p{margin:10px 0;color:#44615f}.go{width:100%;margin-top:12px}aside{background:#f1f7f5;border-radius:12px;padding:10px;margin:12px 0;font-size:15px}#msg{color:#934417;font-size:14px}nav button{font-size:14px}footer{margin-top:10px}
+
+body{padding-bottom:calc(25px + env(safe-area-inset-bottom))}button{touch-action:manipulation;min-height:48px}figure{max-width:min(420px,43vh)}.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.answers button{background:white;border:2px solid #d5e5e1;padding:0;overflow:hidden}.answers figure{margin:0}details{margin-top:16px;font-size:14px;color:#43605d}summary{cursor:pointer}h2{font-size:clamp(20px,5vw,25px)}@media(max-width:390px){body{padding:10px}main{padding:10px}nav button{font-size:13px;padding:8px 4px}h1{margin:10px 0}}
+</style>
+<header>Fisio Português <small>PT–PT　 /　 Урок 01</small></header>
+<h1>Положение на кушетке</h1>
+<nav><button onclick="start(0)">Изучить</button><button onclick="start(1)">Вспомнить</button><button onclick="start(2)">На слух</button></nav>
+<main id="box" aria-live="polite"></main><div id="msg" role="status"></div><small id="stats"></small>
+<div><small id="offline"></small></div><details><summary>Как заниматься на iPhone</summary><p>Сначала повтори каждую фразу за диктором. В разделе «Вспомнить» скажи команду без подсказки. В разделе «На слух» нажми «Слушать» и выбери рисунок. Завтра вернись к сложным фразам.</p><p>В Safari открой меню «Поделиться» → «На экран Домой». Для озвучивания нужен голос Português (Portugal). Оценки хранятся в этом браузере.</p><button onclick="start(1,cards.map((_,j)=>j).filter(j=>seen[j]===false))" id="review">Повторить сложные</button></details>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>offline.textContent='Урок сохранён для занятий без сети.').catch(()=>offline.textContent='Офлайн-режим недоступен.')
+
+const cards=[
+['Deite-se de costas.','Ложитесь на спину.','Decúbito dorsal','De costas — на спине. Ещё можно сказать de barriga para cima.'],
+['Deite-se de barriga para baixo.','Ложитесь на живот.','Decúbito ventral','Barriga — живот. Para baixo — вниз. Представь, куда обращён живот.'],
+['Vire-se de lado.','Повернитесь на бок.','Decúbito lateral','Vire-se — повернитесь. Для уточнения стороны скажи para o lado direito или para o lado esquerdo.'],
+['Sente-se na borda da marquesa.','Сядьте на край кушетки.','Posição sentada','A borda — край, a marquesa — процедурная кушетка. Na = em + a.'],
+['Dobre os joelhos.','Согните колени.','Flexão dos joelhos','Dobrar — сгибать. Одно колено — o joelho, оба — os joelhos.'],
+['Estique as pernas.','Выпрямите ноги.','Extensão dos joelhos','Esticar — выпрямлять. Для одной ноги скажи Estique a perna.']
+]
+let mode,q,i,miss,seen={},s=window.speechSynthesis
+try{seen=JSON.parse(localStorage.fisio01||'{}')}catch{}
+function shuffle(a){for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function start(m,list){mode=m;miss=new Set();q=list||cards.map((_,j)=>j);if(m)shuffle(q);document.querySelectorAll('nav button').forEach((b,j)=>b.className=j===m?'on':'');draw()}
+function say(rate){
+let voice=s?.getVoices().find(v=>/^pt[-_]pt$/i.test(v.lang))
+if(!voice){msg.textContent='Голос pt-PT недоступен. Добавьте системный голос Português (Portugal) и повторите в браузере.';return}
+msg.textContent='';s.cancel();let u=new SpeechSynthesisUtterance(cards[i][0]);u.voice=voice;u.lang='pt-PT';u.rate=rate;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))msg.textContent='Не удалось воспроизвести голос pt-PT.'};s.speak(u)}
+function grade(ok){if(!ok)miss.add(i);seen[i]=ok;try{localStorage.fisio01=JSON.stringify(seen)}catch{}next()}
+function next(){q.shift();draw()}
+function draw(show=false){
+s?.cancel();msg.textContent='';i=q[0];stats.textContent='Последняя самооценка по каждой карточке • уверенно '+Object.values(seen).filter(Boolean).length+' из 6'
+if(!q.length){box.innerHTML='<h2>Раунд завершён</h2><p>'+(mode?'Для повторения — '+miss.size:'Теперь произнеси команды без подсказок.')+'</p><button class="go" onclick="again()">'+(miss.size?'Повторить сложные':mode===1?'Проверить на слух':'Вспомнить по картинке')+'</button>';return}
+let [pt,ru,term,hint]=cards[i],open=!mode||show
+const picture=j=>'<figure aria-label="Иллюстрация движения" style="background-position:'+(j%2?99:0)+'% '+[15.6,54.8,99.5][Math.floor(j/2)]+'%"></figure>'
+let pic=picture(i)
+review.disabled=!Object.values(seen).includes(false)
+let sound='<footer><button onclick="say(1)">▶ Слушать</button><button onclick="say(.72)">▷ Медленно</button></footer>'
+box.innerHTML='<small>Осталось в раунде · '+q.length+'</small>'+(open?pic+'<h2 lang="pt-PT">'+pt+'</h2><p>'+ru+'</p>'+sound+'<aside><b>'+term+'</b><br>'+hint+'</aside>'+(mode?'<footer><button onclick="grade(false)">Повторить</button><button class="on" onclick="grade(true)">Вспомнил</button></footer>':'<button class="go" onclick="next()">'+(q.length===1?'Завершить':'Дальше →')+'</button>'):(mode===1?pic+'<p>Как попросить пациента об этом? Скажи вслух.</p>':'<h2>Что нужно сделать?</h2><p>Прослушай фразу и выбери рисунок.</p>'+sound+'<div class="answers">'+shuffle([0,1,2,3,4,5]).map(j=>'<button aria-label="Рисунок '+(j+1)+'" onclick="pick('+j+')">'+picture(j)+'</button>').join('')+'</div>')+'<button class="go" onclick="draw(true)">Проверить себя</button>')}
+function pick(j){
+let ok=j===i;draw(true)
+box.querySelector('footer:last-child').innerHTML='<button class="on" onclick="grade('+ok+')">'+(ok?'Верно · Дальше':'Повторим позже · Дальше')+'</button>'
+box.querySelector('h2').insertAdjacentHTML('beforebegin','<b>'+(ok?'Верно!':'Правильный рисунок — 0'+(i+1))+'</b>')
+}
+function again(){miss.size?start(mode,[...miss]):start(mode===1?2:1)}
+s?.getVoices();start(0)
+</script></html>
