@@ -1,7 +1,25 @@
 const key='fisio-25-v2', urls=['./','./index.html','./app.js','./visual.js','./lessons.js','./poses.png','./icon.png','./app.webmanifest','./c.png','./m.png','./o.png','./s.png'].map(x=>new URL(x,self.location).href)
-self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(urls)).then(()=>self.skipWaiting())))
+const current=url=>url.endsWith('/app.js')?url+'?v=8137732':url
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const cache=await caches.open(key)
+ await Promise.all(urls.map(async url=>{
+  const res=await fetch(current(url),{cache:'reload'})
+  if(!res.ok)throw Error('Missing course resource')
+  await cache.put(url,res)
+ }))
+ await self.skipWaiting()
+})()))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
 self.addEventListener('fetch',e=>{
- if(e.request.method!=='GET'||!urls.includes(e.request.url))return
- e.respondWith(fetch(e.request).then(async r=>{if(r.ok)try{await (await caches.open(key)).put(e.request,r.clone())}catch{}return r}).catch(async()=> (await caches.open(key)).match(e.request)))
+ const url=e.request.url
+ if(e.request.method!=='GET'||!urls.includes(url))return
+ e.respondWith((async()=>{
+  const cache=await caches.open(key)
+  if(url.endsWith('.png')){const img=await cache.match(url);if(img)return img}
+  try{
+   const res=await fetch(current(url),{cache:'no-cache'})
+   if(res.ok){try{await cache.put(url,res.clone())}catch{}return res}
+   return (await cache.match(url))||res
+  }catch{return (await cache.match(url))||Response.error()}
+ })())
 })
