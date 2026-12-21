@@ -36,11 +36,13 @@ function catalog(query){
  for(let [a,b,name] of [[0,4,'Основы'],[4,14,'Движения'],[14,17,'Анатомия'],[17,25,'Разговор с пациентом']]){
  let rows=''
  for(let l of lessons.slice(a,b)){
- let match=l.cards.find(c=>norm(c.pt+' '+c.ru+' '+c.note).includes(q))
- if(!match&&!norm(l.title+' '+l.pt).includes(q))continue
- let n=known(l),i=q&&match?match.i:0
+ const matches=text=>(' '+norm(text).replace(/[^a-zа-яё0-9]+/g,' ')).includes(' '+q.replace(/[^a-zа-яё0-9]+/g,' '))
+ let found=q?l.cards.filter(c=>matches(c.pt+' '+c.ru+' '+c.note)):[]
+ if(!found.length&&(!q||matches(l.title+' '+l.pt)))found.push(null)
+ for(let match of found){
+ let n=known(l),i=match?match.i:0
  rows+=`<button class="lesson" onclick="go(${l.j});${i?'pos='+i+';draw()':''}">${art(l.cards[i].pic)}<span>${pad(l.j+1)} · ${l.title}<small>${q&&match?match.pt:l.pt}</small><i><b style="width:${n/12*100}%"></b></i></span><em>${n}/12</em></button>`
- }
+ }}
  if(rows)html+='<h3>'+name+'</h3><div class="list">'+rows+'</div>'
  }
  $('catalog').innerHTML=html||'<p>Совпадений нет. Попробуй часть слова.</p>'
@@ -114,4 +116,7 @@ function finish(){
 tts?.getVoices()
 let initial=Number(location.hash.slice(1))-1
 if(lessons[initial]){lesson=lessons[initial];begin(0)}else menu()
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{$('statusLine').textContent=await caches.has('fisio-25-v2')?'Курс сохранён для занятий без сети.':'Обновление курса…'}).catch(()=>$('statusLine').textContent='Офлайн-режим недоступен.')
+if('serviceWorker' in navigator){
+navigator.serviceWorker.addEventListener('controllerchange',async()=>{if(await caches.has('fisio-25-v2'))$('statusLine').textContent='Курс сохранён для занятий без сети.'})
+navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{$('statusLine').textContent=await caches.has('fisio-25-v2')?'Курс сохранён для занятий без сети.':'Обновление курса…'}).catch(()=>$('statusLine').textContent='Офлайн-режим недоступен.')
+}
