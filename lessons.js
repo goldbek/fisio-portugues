@@ -324,4 +324,69 @@ p3|Pode sentar-se aqui na *marquesa?|Можете сесть сюда на ку�
 p3|Assim está *bem?|Так подойдёт?|Пациент · уточнение
 c1|Sim, vou chamar o *fisioterapeuta.|Да, я позову физиотерапевта.|Стажёр · следующий шаг
 c0|Muito *obrigado, até à próxima.|Большое спасибо, до следующей встречи.|Пациент · женщина скажет obrigada
+#Самочувствие · 12 слов|Sintomas e cuidados|Назови слово по картинке. Учи его с артиклем, затем повтори фразу из подсказки. В Португалии penso — повязка или пластырь.
+v0|As *tonturas.|Головокружение.|Sinto tonturas. — У меня кружится голова.
+v1|As *náuseas.|Тошнота.|Estou com náuseas. — Меня тошнит.
+v2|A *ferida.|Рана.|Uma ferida — рана. Estou ferida — я ранена, говорит женщина.
+v3|O *penso.|Повязка или пластырь.|Mudar o penso — сменить повязку.
+v4|A *febre.|Жар, повышенная температура.|Ter febre — температурить.
+v5|A *[nódoa negra].|Синяк.|Множественное число — nódoas negras.
+v6|A *comichão.|Зуд.|Tenho comichão. — У меня чешется.
+v7|O *inchaço.|Отёк, припухлость.|Está inchado. — Опухло.
+v8|O *cansaço.|Усталость.|Sinto muito cansaço. — Я чувствую сильную усталость.
+v9|A *[falta de ar].|Одышка, нехватка воздуха.|Falta-me o ar. — Мне не хватает воздуха.
+v10|A *[tensão arterial].|Артериальное давление.|Medir a tensão — измерить давление.
+v11|O *desmaio.|Обморок.|Desmaiar — упасть в обморок.
+#Вставь слово · симптомы|Completa as frases|Открой «Пропуск». Сначала попробуй без списка. Если трудно, раскрой «Банк слов». В тесте напиши выражение целиком.
+v0|Sinto *tonturas quando me levanto demasiado depressa.|У меня кружится голова, когда я встаю слишком быстро.|Demasiado depressa — слишком быстро.
+v1|Tenho vontade de vomitar. Estou com *náuseas.|Меня тянет вырвать. Меня тошнит.|Ter vontade de — испытывать желание или позыв.
+v2|Caí ontem e tenho uma *ferida na perna.|Я вчера упал, и у меня рана на ноге.|Caí — я упал. Cai — он или она падает.
+v3|A enfermeira colocou um *penso para proteger a ferida.|Медсестра наложила повязку, чтобы защитить рану.|Para + глагол выражает цель.
+v4|Tenho trinta e oito graus e meio de temperatura. Estou com *febre.|У меня температура 38,5 градуса. У меня жар.|38,5 °C можно произнести trinta e oito graus e meio.
+v5|Apareceu-me uma mancha roxa no braço. Tenho uma *[nódoa negra].|На руке появилось фиолетовое пятно. У меня синяк.|Uma mancha roxa — фиолетовое пятно.
+v6|Tenho muita *comichão na pele e estou sempre a coçar-me.|У меня сильно зудит кожа, и я всё время чешусь.|Muita comichão — сильный зуд. Coçar-se — чесаться.
+v7|Depois de torcer o tornozelo, fiquei com um grande *inchaço.|После того как я подвернул ногу, у меня сильно отёк голеностоп.|Torcer o tornozelo — подвернуть ногу в голеностопе.
+v8|Sinto muito *cansaço, mesmo depois de dormir várias horas.|Я чувствую сильную усталость, даже поспав несколько часов.|Mesmo depois de — даже после.
+v9|Tenho dificuldade em respirar e sinto *[falta de ar].|Мне трудно дышать, и я чувствую нехватку воздуха.|Ter dificuldade em + глагол — с трудом что-либо делать.
+v10|A enfermeira vai medir-me a *[tensão arterial].|Медсестра сейчас измерит мне давление.|Medir-me — измерить мне. Буквально «моё» здесь не нужно.
+v11|O utente perdeu os sentidos durante alguns segundos. Teve um *desmaio.|Пациент на несколько секунд потерял сознание. У него был обморок.|Perder os sentidos — потерять сознание.
+#Что спросить у пациента|Perguntar ao utente|Представь, что ведёшь беседу. Сначала спроси о симптоме, затем уточни, когда он появляется. Вопросы обращены к одному взрослому.
+v0|Sente tonturas quando se *levanta?|У вас кружится голова, когда вы встаёте?|Se levanta — вы встаёте. Me levanto — я встаю.
+v1|Tem vontade de *vomitar?|Вас тянет вырвать?|Уточнение о позыве, а не о том, была ли рвота.
+v2|Quando é que fez esta *ferida?|Когда вы поранились в этом месте?|Fazer uma ferida — пораниться.
+v3|Quando foi a última vez que mudou o *penso?|Когда вы в последний раз меняли повязку?|A última vez — последний раз.
+v4|Teve *febre durante a noite?|Ночью у вас была температура?|Teve — у вас было. Tem — у вас есть.
+v5|Como apareceu esta *[nódoa negra]?|Как появился этот синяк?|Aparecer — появляться.
+v6|Onde é que sente mais *comichão?|Где у вас сильнее всего чешется?|Onde é que…? — где именно?
+v7|O *inchaço aumenta ao fim do dia?|К концу дня отёк усиливается?|Ao fim do dia — к концу дня.
+v8|Acorda com *cansaço?|Вы просыпаетесь с ощущением усталости?|Acordar — просыпаться.
+v9|Sente falta de ar mesmo em *repouso?|Вам не хватает воздуха даже в покое?|Em repouso — в покое.
+v10|Costuma medir a *[tensão arterial] em casa?|Вы обычно измеряете давление дома?|Costuma + глагол — обычно делаете?
+v11|Chegou a perder os *sentidos?|Вы теряли сознание?|Chegou a…? — дошло ли дело до этого?
+#Как отвечает пациент|Ouvir o utente|Слушай, как одна жалоба звучит разными словами. Сопоставь tonto и tonturas, enjoado и náuseas, inchado и inchaço.
+v0|Quando me levanto, fico *tonto.|Когда я встаю, у меня начинает кружиться голова.|Женщина скажет fico tonta.
+v1|Estou *enjoado, mas ainda não vomitei.|Меня мутит, но рвоты ещё не было.|Женщина скажет enjoada. Ainda não — ещё нет.
+v2|Esfolei o *joelho quando caí.|Когда я упал, я ободрал колено.|Esfolar — содрать кожу.
+v3|O penso está a *descolar-se.|Пластырь отклеивается.|Estar a + глагол — действие сейчас.
+v4|Ontem tive febre, mas hoje já *não tenho.|Вчера у меня была температура, а сегодня уже нет.|Tive — у меня было. Já não — уже нет.
+v5|Bati com o braço na porta e fiquei com uma *[nódoa negra].|Я ударился рукой о дверь, и остался синяк.|Bater com… em… — удариться чем-то обо что-то.
+v6|A pele *coça-me muito aqui.|Здесь у меня очень чешется кожа.|Coça-me — у меня чешется. Coço-me — я чешусь.
+v7|O tornozelo ficou *inchado logo a seguir.|Голеностоп распух сразу после этого.|Logo a seguir — сразу после.
+v8|Hoje estou sem *forças.|Сегодня я совсем без сил.|Sem forças — без сил.
+v9|Falta-me o *ar quando subo as escadas.|Мне не хватает воздуха, когда я поднимаюсь по лестнице.|Falta-me o ar — мне не хватает воздуха.
+v10|Já me mediram a *tensão esta manhã.|Сегодня утром мне уже измерили давление.|В разговоре часто опускают arterial.
+v11|Quase *desmaiei, mas não perdi os sentidos.|Я чуть не упал в обморок, но сознание не терял.|Quase — чуть не. Это важное уточнение.
+#Четыре диалога в клинике|Conversas na clínica|Каждые три карточки — один разговор. Прочитай по ролям в режиме «Изучить», затем попробуй восстановить ответы пациента на слух.
+v0|Como se sente ao *levantar-se?|Как вы себя чувствуете, когда встаёте?|1 · Стажёр. Ao levantar-se — при вставании.
+v0|Parece que está tudo a *andar à roda.|Кажется, что всё вокруг кружится.|1 · Пациент. Andar à roda — кружиться.
+v1|Também sente *náuseas?|Вас ещё и тошнит?|1 · Стажёр. Também — тоже, ещё и.
+v2|Pode mostrar-me a *ferida?|Можете показать мне рану?|2 · Стажёр. Mostrar-me — показать мне.
+v3|Está aqui, debaixo do *penso.|Она здесь, под повязкой.|2 · Пациент. Debaixo de — под.
+v6|A pele à volta da ferida dá-lhe *comichão?|У вас чешется кожа вокруг раны?|2 · Стажёр. À volta de — вокруг.
+v7|Quando é que o tornozelo começou a *inchar?|Когда голеностоп начал отекать?|3 · Стажёр. Inchar — отекать.
+v7|Começou a inchar logo depois de o *torcer.|Он стал отекать сразу после того, как я его подвернул.|3 · Пациент. O здесь заменяет o tornozelo.
+v5|E esta *[nódoa negra] apareceu no mesmo dia?|А этот синяк появился в тот же день?|3 · Стажёр. No mesmo dia — в тот же день.
+v9|Preciso de *parar. Está a faltar-me o ar.|Мне нужно остановиться. Мне не хватает воздуха.|4 · Пациент. Preciso de — мне нужно.
+c8|Vamos parar. Vou chamar a *enfermeira.|Остановимся. Я позову медсестру.|4 · Стажёр. Vou chamar — сейчас позову.
+v9|O utente está com *[falta de ar] e precisa de ajuda.|Пациенту не хватает воздуха, ему нужна помощь.|4 · Стажёр обращается к коллеге. O utente — пациент.
 `;

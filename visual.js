@@ -6,9 +6,9 @@ const figure=(rear)=>`<g stroke="#456963" stroke-width="1" fill="#e1eee9" stroke
 <path fill="#436863" d="M59 110H101Q108 130 105 142L82 144L80 137L78 144L55 142Q52 130 59 110Z"/>
 <path fill="none" stroke="#698b84" d="${rear?'M80 44V101M60 56L74 60L69 77ZM100 56L86 60L91 77Z':'M67 49L80 52L93 49M60 66Q71 70 80 66Q90 70 100 66'}M60 174Q65 180 70 174M90 174Q95 180 100 174"/></g>`
 function art(id){
-if(/^[pscom]\d/.test(id)){
+if(/^[pscomv]\d/.test(id)){
 const n=parseInt(id.slice(1)),p=id[0]==='p',file=p?'poses':id[0]
-return `<div aria-hidden="true" class="art ${p?'wide':''}" style="background-image:url(${file}.png);background-size:${p?'204% auto':'300% 400%'};background-position:${p?(n%2?99:0):n%3*50}% ${p?[15.6,54.8,99.5][n>>1]:Math.floor(n/3)*100/3}%;${p?'aspect-ratio:550/368;':''}${id.endsWith('x')?'transform:scaleX(-1)':''}"></div>`
+return `<div aria-hidden="true" class="art ${p?'wide':''}" style="background-image:url(${file}.${file==='v'?'webp':'png'});background-size:${p?'204% auto':'300% 400%'};background-position:${p?(n%2?99:0):n%3*50}% ${p?[15.6,54.8,99.5][n>>1]:Math.floor(n/3)*100/3}%;${p?'aspect-ratio:550/368;':''}${id.endsWith('x')?'transform:scaleX(-1)':''}"></div>`
 }
 let [k,d]=id.replace('!','').split('.'),rear=id.startsWith('!')
 let arrows={u:'↑',v:'↓',l:'←',r:'→',dr:'↘',dl:'↙',in:'↻',out:'↺',a:'← →',t:'→ ←'}

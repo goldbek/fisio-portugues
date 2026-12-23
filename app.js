@@ -1,7 +1,7 @@
 'use strict'
 const lessons=raw.trim().split('#').slice(1).map((part,j)=>{
  const [head,...lines]=part.trim().split('\n'),[title,pt,intro]=head.split('|')
- const cards=lines.map((l,i)=>{const [pic,txt,ru,note]=l.split('|'),word=txt.match(/\*([\p{L}-]+)/u)[1];return {pic,pt:txt.replace('*',''),word,blank:txt.replace('*'+word,'____'),ru,note,key:j+'-'+i,j,i}})
+ const cards=lines.map((l,i)=>{const [pic,txt,ru,note]=l.split('|'),match=txt.match(/\*(?:\[([^\]]+)\]|([\p{L}-]+))/u),word=match[1]||match[2];return {pic,pt:txt.replace(match[0],word),word,blank:txt.replace(match[0],'____'),ru,note,key:j+'-'+i,j,i}})
  return {title,pt,intro,cards,j}
 })
 const all=lessons.flatMap(l=>l.cards),$=id=>document.getElementById(id),root=$('root'),tts=window.speechSynthesis
@@ -26,14 +26,14 @@ function menu(){
  let l=lessons[data.last],num=due().length
  root.innerHTML=`<section class="hero"><div><div class="tag">PT–PT · Урок ${pad(l.j+1)}</div><h1>${l.title}</h1><small>${l.pt}</small><br>${button('Открыть урок →','go('+l.j+')')}</div><aside>${art(l.cards[0].pic)}</aside></section>
  <div class="row">${button('Повторить · '+num,'review()',num?'primary':'')} ${button('Ошибки · '+all.filter(c=>data.items[c.key]?.ok===false).length,'review(true)')}</div>
- <div id="empty" role="status"></div><h3>25 уроков · 300 карточек</h3><div class="sub">Уверенно · ${lessons.reduce((n,x)=>n+known(x),0)} из 300 · ${storage?'прогресс на этом устройстве':'хранилище недоступно'}</div>
+ <button class="full" onclick="go(25)">Уроки 26–30 · Симптомы и самочувствие →</button><div id="empty" role="status"></div><h3>${lessons.length} уроков · ${all.length} карточек</h3><div class="sub">Уверенно · ${lessons.reduce((n,x)=>n+known(x),0)} из ${all.length} · ${storage?'прогресс на этом устройстве':'хранилище недоступно'}</div>
  <input type="search" placeholder="Поиск по теме или фразе · RU / PT" aria-label="Поиск" oninput="catalog(this.value)"><section id="catalog"></section>`
  catalog('')
 }
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
 function catalog(query){
  let html='',q=norm(query)
- for(let [a,b,name] of [[0,4,'Основы'],[4,14,'Движения'],[14,17,'Анатомия'],[17,25,'Разговор с пациентом']]){
+ for(let [a,b,name] of [[0,4,'Основы'],[4,14,'Движения'],[14,17,'Анатомия'],[17,25,'Разговор с пациентом'],[25,lessons.length,'Симптомы и самочувствие']]){
  let rows=''
  for(let l of lessons.slice(a,b)){
  const matches=text=>(' '+norm(text).replace(/[^a-zа-яё0-9]+/g,' ')).includes(' '+q.replace(/[^a-zа-яё0-9]+/g,' '))
@@ -69,6 +69,11 @@ function topPanel(){
  <section class="panel" id="panel" aria-live="polite"></section><div id="below" class="row"></div></div>`
 }
 function answer(c){return art(c.pic)+'<h2 lang="pt-PT">'+c.pt+'</h2><p>'+c.ru+'</p>'+sound()+'<div class="note">'+c.note+'</div>'}
+function bank(){
+ if(card.j!==26||mode!==3)return ''
+ return '<details><summary>Банк слов · выбрать ответ</summary><div class="choices">'+shuffle(lesson.cards).map(x=>button(x.word,'chooseWord('+x.i+')')).join('')+'</div></details>'
+}
+function chooseWord(i){$('entry').value=lesson.cards[i].word;checkWord()}
 function draw(){
  tts?.cancel();window.scrollTo(0,0);locked=false
  if(pos===queue.length){finish();return}
@@ -80,7 +85,7 @@ function draw(){
  }else if(kind===1){
  panel.innerHTML=art(c.pic)+'<p>'+c.ru+'</p><h2>Скажи по-португальски</h2>'+button('Проверить себя','flip()','primary full')
  }else if(kind===3){
- panel.innerHTML=art(c.pic)+'<p>'+c.ru+'</p><h2 lang="pt-PT">'+c.blank+'</h2><form onsubmit="checkWord();return false"><input id="entry" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" lang="pt-PT" aria-label="Пропущенное слово" placeholder="Введи слово">'+button('Проверить','','primary full')+'</form>'+button('Не помню','rate(false)','full')
+ panel.innerHTML=art(c.pic)+'<p>'+c.ru+'</p><h2 lang="pt-PT">'+c.blank+'</h2><form onsubmit="checkWord();return false"><input id="entry" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" lang="pt-PT" aria-label="Пропущенное слово" placeholder="Слово или выражение">'+button('Проверить','','primary full')+'</form>'+bank()+button('Не помню','rate(false)','full')
  }else{
  let pool=lessons[c.j].cards.filter(x=>x.key!==c.key&&x.pt!==c.pt&&x.ru!==c.ru)
  options=shuffle([c,...shuffle(pool).slice(0,3)])
@@ -90,7 +95,7 @@ function draw(){
 function transcript(){$('script').textContent=card.pt}
 function flip(){$('panel').innerHTML=answer(card)+'<div class="row">'+button('Повторить','rate(false)')+button('Вспомнил','rate(true)','primary')+'</div>'}
 function checkWord(){
- let val=$('entry').value.trim().toLowerCase().replace(/[.!?]+$/,'').normalize('NFC')
+ let val=$('entry').value.trim().replace(/\s+/g,' ').toLowerCase().replace(/[.!?]+$/,'').normalize('NFC')
  if(!val){$('entry').focus();return}
  let correct=card.word.toLowerCase()
  rate(val===correct,val!==correct&&norm(val)===norm(correct)?'Проверь диакритику · '+card.word:'')
@@ -111,12 +116,12 @@ function finish(){
  let more=due().length
  root.innerHTML='<section class="panel narrow"><div class="tag">'+(reviewing?'Повторение':names[mode])+'</div><h1>'+(mode?'Верно · '+score+' из '+queue.length:'Карточки изучены')+'</h1><p>'+(mode===4?'Лучший тест по уроку · '+data.best[lesson.j]+'/12':mode?'Сложных карточек · '+errors.length:'Теперь попробуй без подсказки.')+'</p>'+
  (errors.length?button('Повторить ошибки','begin(1,errors.slice(),true)','full primary'):'')+
- (reviewing?(more?button('Ещё на повторение · '+more,'review()','full'):''):mode<4?button(names[mode+1]+' →','begin('+(mode+1)+')','full primary'):lesson.j<24?button('Следующий урок →','go('+(lesson.j+1)+')','full primary'):'')+button('К списку уроков','go(-1)','full')+'</section>'
+ (reviewing?(more?button('Ещё на повторение · '+more,'review()','full'):''):mode<4?button(names[mode+1]+' →','begin('+(mode+1)+')','full primary'):lesson.j<lessons.length-1?button('Следующий урок →','go('+(lesson.j+1)+')','full primary'):'')+button('К списку уроков','go(-1)','full')+'</section>'
 }
 tts?.getVoices()
 let initial=Number(location.hash.slice(1))-1
 if(lessons[initial]){lesson=lessons[initial];begin(0)}else menu()
 if('serviceWorker' in navigator){
-navigator.serviceWorker.addEventListener('controllerchange',async()=>{if(await caches.has('fisio-25-v2'))$('statusLine').textContent='Курс сохранён для занятий без сети.'})
-navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{$('statusLine').textContent=await caches.has('fisio-25-v2')?'Курс сохранён для занятий без сети.':'Обновление курса…'}).catch(()=>$('statusLine').textContent='Офлайн-режим недоступен.')
+navigator.serviceWorker.addEventListener('controllerchange',async()=>{if(await caches.has('fisio-30-v1'))$('statusLine').textContent='Курс сохранён для занятий без сети.'})
+navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{$('statusLine').textContent=await caches.has('fisio-30-v1')?'Курс сохранён для занятий без сети.':'Обновление курса…'}).catch(()=>$('statusLine').textContent='Офлайн-режим недоступен.')
 }
